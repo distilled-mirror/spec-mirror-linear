@@ -1409,6 +1409,16 @@
           },
           {
             "kind": "OBJECT",
+            "name": "WorkspaceResourceSection",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
+            "name": "WorkspacePinnedResource",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
             "name": "OrganizationDomain",
             "ofType": null
           },
@@ -4329,6 +4339,54 @@
             "deprecationReason": null
           },
           {
+            "name": "resourceSections",
+            "description": "Sections shown on the team home that group pinned resources.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "TeamResourceSection",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pinnedResources",
+            "description": "Documents and external links pinned to the team home, optionally grouped under sections.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "TeamPinnedResource",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "cyclesEnabled",
             "description": "Whether the team plans work in cycles.",
             "args": [],
@@ -6462,6 +6520,22 @@
             "deprecationReason": null
           },
           {
+            "name": "isDefault",
+            "description": "Whether this is the default section of the team home. A team home has at most one default section, and the server owns it.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "creator",
             "description": "The user who created the section. Null if the creator was deleted.",
             "args": [],
@@ -6626,6 +6700,34 @@
                 "kind": "SCALAR",
                 "ofType": null
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "showAsCard",
+            "description": "Whether the pin shows as a card under the home's key documents instead of a row. Only document pins can be cards.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cardSortOrder",
+            "description": "Sort order of this pin among the key documents of its home. Null orders the card by its sortOrder.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -6862,6 +6964,18 @@
             "type": {
               "kind": "OBJECT",
               "name": "Release",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cycle",
+            "description": "The cycle that the document is associated with. Null if the document belongs to a different parent entity type.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Cycle",
               "ofType": null
             },
             "isDeprecated": false,
@@ -7196,6 +7310,22 @@
             "deprecationReason": null
           },
           {
+            "name": "isWorkspaceLevel",
+            "description": "Whether the document is at the workspace level, outside any team, project, or other parent entity. A page under a workspace document is at the workspace level too.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "generalAccess",
             "description": "What users other than the owner can do with a document that is not personal: edit, comment, or view. People shared on the document with a higher role keep it. Null on a personal document, which only its owner and the people it is shared with can access.",
             "args": [],
@@ -7215,6 +7345,30 @@
               "kind": "ENUM",
               "name": "DocumentShareRole",
               "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamPinnedResources",
+            "description": "References to team homes where the document is pinned.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "TeamPinnedResource",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -23714,6 +23868,16 @@
             "defaultValue": null
           },
           {
+            "name": "isWorkspaceLevel",
+            "description": "Conditions on whether the document is at the workspace level. Use `eq: true` for workspace documents and `eq: false` to leave them out.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "and",
             "description": "Conditions that the document must all match. These are combined with the other fields in this filter.",
             "type": {
@@ -24479,6 +24643,16 @@
             "type": {
               "kind": "INPUT_OBJECT",
               "name": "NullableUserFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isWorkspaceLevel",
+            "description": "Conditions on whether the document is at the workspace level. Use `eq: true` for workspace documents and `eq: false` to leave them out.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
               "ofType": null
             },
             "defaultValue": null
@@ -71613,7 +71787,7 @@
               },
               {
                 "name": "orderBy",
-                "description": "Orders results by creation time or last meaningful update time. Defaults to `createdAt`. Results are newest first with `first` and oldest first with `last`; use the returned `endCursor` as `before` to continue backward. Cannot be combined with custom `sort` options on fields that support them.",
+                "description": "Orders results by creation time or last meaningful update time, newest first with `first` and oldest first with `last`. Omit to order results by relevance.",
                 "type": {
                   "kind": "ENUM",
                   "name": "PaginationOrderBy",
@@ -71724,7 +71898,7 @@
               },
               {
                 "name": "orderBy",
-                "description": "Orders results by creation time or last meaningful update time. Defaults to `createdAt`. Results are newest first with `first` and oldest first with `last`; use the returned `endCursor` as `before` to continue backward. Cannot be combined with custom `sort` options on fields that support them.",
+                "description": "Orders results by creation time or last meaningful update time, newest first with `first` and oldest first with `last`. Omit to order results by relevance.",
                 "type": {
                   "kind": "ENUM",
                   "name": "PaginationOrderBy",
@@ -71845,7 +72019,7 @@
               },
               {
                 "name": "orderBy",
-                "description": "Orders results by creation time or last meaningful update time. Defaults to `createdAt`. Results are newest first with `first` and oldest first with `last`; use the returned `endCursor` as `before` to continue backward. Cannot be combined with custom `sort` options on fields that support them.",
+                "description": "Orders results by creation time or last meaningful update time, newest first with `first` and oldest first with `last`. Omit to order results by relevance.",
                 "type": {
                   "kind": "ENUM",
                   "name": "PaginationOrderBy",
@@ -72121,6 +72295,84 @@
                 "name": "TeamMembership",
                 "kind": "OBJECT",
                 "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamResourceSections",
+            "description": "Returns the sections shown on a team home.",
+            "args": [
+              {
+                "name": "teamId",
+                "description": "The team whose team home sections to retrieve.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "TeamResourceSection",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamPinnedResources",
+            "description": "Returns the resources pinned on a team home.",
+            "args": [
+              {
+                "name": "teamId",
+                "description": "The team whose pinned team home resources to retrieve.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "TeamPinnedResource",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
               }
             },
             "isDeprecated": false,
@@ -73279,6 +73531,54 @@
                 "name": "WorkflowState",
                 "kind": "OBJECT",
                 "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspaceResourceSections",
+            "description": "Returns the sections shown on the workspace home.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "WorkspaceResourceSection",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspacePinnedResources",
+            "description": "Returns the resources pinned on the workspace home.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "WorkspacePinnedResource",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
               }
             },
             "isDeprecated": false,
@@ -84628,6 +84928,18 @@
             "deprecationReason": null
           },
           {
+            "name": "cycle",
+            "description": "The cycle that the document is associated with. Null if the document belongs to a different parent entity type.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Cycle",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "parentDocument",
             "description": "The document this page (sub-document) is nested under. Null for a top-level document.",
             "args": [],
@@ -84956,6 +85268,22 @@
             "deprecationReason": null
           },
           {
+            "name": "isWorkspaceLevel",
+            "description": "Whether the document is at the workspace level, outside any team, project, or other parent entity. A page under a workspace document is at the workspace level too.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "generalAccess",
             "description": "What users other than the owner can do with a document that is not personal: edit, comment, or view. People shared on the document with a higher role keep it. Null on a personal document, which only its owner and the people it is shared with can access.",
             "args": [],
@@ -84975,6 +85303,30 @@
               "kind": "ENUM",
               "name": "DocumentShareRole",
               "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamPinnedResources",
+            "description": "References to team homes where the document is pinned.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "TeamPinnedResource",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -92429,6 +92781,336 @@
       },
       {
         "kind": "OBJECT",
+        "name": "WorkspaceResourceSection",
+        "description": "A titled section on the workspace home that groups pinned resources (documents and external links). Sections only organize the workspace home and do not change where resources live.",
+        "fields": [
+          {
+            "name": "id",
+            "description": "The resource's unique UUID. This stays unchanged when the resource is renamed or moved; use it for stored references and mutations.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "ID",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "createdAt",
+            "description": "The resource’s recorded creation time, in UTC. Imports may preserve an earlier creation time.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "When the resource was last meaningfully updated, in UTC. Some background or housekeeping changes do not advance this timestamp.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "archivedAt",
+            "description": "When the resource was archived, in UTC. Null while active, including after unarchiving. Archived resources still exist but are normally excluded from lists unless `includeArchived` is true.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "DateTime",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "title",
+            "description": "The section title shown on the workspace home.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order of this section among other sections on the workspace home.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "isDefault",
+            "description": "Whether this is the default section of the workspace home. A workspace home has at most one default section, and the server owns it.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "creator",
+            "description": "The user who created the section. Null if the creator was deleted.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "updatedBy",
+            "description": "The user who last updated the section. Null if the user was deleted.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [
+          {
+            "kind": "INTERFACE",
+            "name": "Node",
+            "ofType": null
+          }
+        ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "WorkspacePinnedResource",
+        "description": "References a workspace-level document or external link pinned to the workspace home. Pinning does not move the underlying resource.",
+        "fields": [
+          {
+            "name": "id",
+            "description": "The resource's unique UUID. This stays unchanged when the resource is renamed or moved; use it for stored references and mutations.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "ID",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "createdAt",
+            "description": "The resource’s recorded creation time, in UTC. Imports may preserve an earlier creation time.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "When the resource was last meaningfully updated, in UTC. Some background or housekeeping changes do not advance this timestamp.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "archivedAt",
+            "description": "When the resource was archived, in UTC. Null while active, including after unarchiving. Archived resources still exist but are normally excluded from lists unless `includeArchived` is true.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "DateTime",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "section",
+            "description": "The section this pin is grouped under on the workspace home. Null if the pin is not in a section.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "WorkspaceResourceSection",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "document",
+            "description": "The pinned document, when the pin targets a document.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Document",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "entityExternalLink",
+            "description": "The pinned external link, when the pin targets a link.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "EntityExternalLink",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order of this pin among pins in the same section (or among pins without a section).",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "showAsCard",
+            "description": "Whether the pin shows as a card under the home's key documents instead of a row. Only document pins can be cards.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cardSortOrder",
+            "description": "Sort order of this pin among the key documents of its home. Null orders the card by its sortOrder.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "creator",
+            "description": "The user who created the pin. Null if the user was deleted.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "updatedBy",
+            "description": "The user who last updated the pin. Null if the user was deleted.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [
+          {
+            "kind": "INTERFACE",
+            "name": "Node",
+            "ofType": null
+          }
+        ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "Mutation",
         "description": null,
         "fields": [
@@ -92553,6 +93235,16 @@
                 "defaultValue": null
               },
               {
+                "name": "skipLinkback",
+                "description": "Whether to skip the linkback comment that Linear posts on the pull request or merge request for this link. Applies only to GitHub pull request and GitLab merge request links. Defaults to false.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
                 "name": "url",
                 "description": "The url to link.",
                 "type": {
@@ -92633,6 +93325,16 @@
                 "type": {
                   "kind": "SCALAR",
                   "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "skipLinkback",
+                "description": "Whether to skip the linkback comment that Linear posts on the pull request or merge request for this link. Applies only to GitHub pull request and GitLab merge request links. Defaults to false.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
                   "ofType": null
                 },
                 "defaultValue": null
@@ -92831,6 +93533,16 @@
                 "type": {
                   "kind": "SCALAR",
                   "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "skipLinkback",
+                "description": "Whether to skip the linkback comment that Linear posts on the pull request or merge request for this link. Applies only to GitHub pull request and GitLab merge request links. Defaults to false.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
                   "ofType": null
                 },
                 "defaultValue": null
@@ -104789,6 +105501,220 @@
             "deprecationReason": null
           },
           {
+            "name": "teamResourceSectionCreate",
+            "description": "Creates a titled section on a team home for grouping pinned resources.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "TeamResourceSectionCreateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "TeamResourceSectionPayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamResourceSectionUpdate",
+            "description": "Updates a team resource section.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "TeamResourceSectionUpdateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "id",
+                "description": "The section id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "TeamResourceSectionPayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamResourceSectionDelete",
+            "description": "Deletes a team resource section. Pins in the section become floating (section cleared). When the workspace uses the redesigned home page, its pins that are not cards are removed instead.",
+            "args": [
+              {
+                "name": "id",
+                "description": "The section id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DeletePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamPinnedResourceCreate",
+            "description": "Pins an existing document or external link to a team home.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "TeamPinnedResourceCreateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "TeamPinnedResourcePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamPinnedResourceDelete",
+            "description": "Removes a pinned resource from a team home.",
+            "args": [
+              {
+                "name": "id",
+                "description": "The team pinned resource id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DeletePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamPinnedResourceUpdate",
+            "description": "Updates a pinned resource (section and/or order).",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "TeamPinnedResourceUpdateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "id",
+                "description": "The team pinned resource id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "TeamPinnedResourcePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "teamCreate",
             "description": "Creates a team with workflow states, labels, and other initial resources. You become a member and, for private teams or plans that support team owners, an owner. copySettingsFromTeamId copies settings and related resources from an existing team; copied settings take precedence over input values except an explicit private value.",
             "args": [
@@ -106268,6 +107194,220 @@
               "name": null,
               "ofType": {
                 "name": "WorkflowStateArchivePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspaceResourceSectionCreate",
+            "description": "Creates a titled section on the workspace home for grouping pinned resources.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "WorkspaceResourceSectionCreateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "WorkspaceResourceSectionPayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspaceResourceSectionUpdate",
+            "description": "Updates a workspace home section.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "WorkspaceResourceSectionUpdateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "id",
+                "description": "The section id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "WorkspaceResourceSectionPayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspaceResourceSectionDelete",
+            "description": "Deletes a workspace home section. Pins in the section become ungrouped. When the workspace uses the redesigned home page, its pins that are not cards are removed instead.",
+            "args": [
+              {
+                "name": "id",
+                "description": "The section id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DeletePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspacePinnedResourceCreate",
+            "description": "Pins a workspace document or link to the workspace home.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "WorkspacePinnedResourceCreateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "WorkspacePinnedResourcePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspacePinnedResourceUpdate",
+            "description": "Moves or reorders a workspace home pin.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "WorkspacePinnedResourceUpdateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "id",
+                "description": "The workspace pinned resource id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "WorkspacePinnedResourcePayload",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspacePinnedResourceDelete",
+            "description": "Removes a pin from the workspace home.",
+            "args": [
+              {
+                "name": "id",
+                "description": "The workspace pinned resource id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DeletePayload",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -111836,6 +112976,16 @@
             "defaultValue": null
           },
           {
+            "name": "initiativeId",
+            "description": "UUID or identifier of the containing initiative, such as I-12. Cannot be combined with another parent resource.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "teamId",
             "description": "UUID of the containing team. Cannot be combined with another parent resource.",
             "type": {
@@ -111858,6 +113008,26 @@
           {
             "name": "releaseId",
             "description": "UUID of the containing release. Cannot be combined with another parent resource.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "cycleId",
+            "description": "UUID of the containing cycle. Cannot be combined with another parent resource.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "parentOrganizationId",
+            "description": "UUID of the acting user's workspace, to create the document at the workspace level, outside any team or project. Every workspace member can see a workspace document; guests cannot. Cannot be combined with another parent resource.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -112007,6 +113177,16 @@
             "defaultValue": null
           },
           {
+            "name": "initiativeId",
+            "description": "UUID or identifier of the destination initiative, such as I-12. Moves the document out of its previous container. Omitted or null values do not move it.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "teamId",
             "description": "UUID of the destination team. Moves the document out of its previous container. Omitted or null values do not move it.",
             "type": {
@@ -112029,6 +113209,26 @@
           {
             "name": "releaseId",
             "description": "UUID of the destination release. Moves the document out of its previous container. Omitted or null values do not move it.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "cycleId",
+            "description": "UUID of the destination cycle. Moves the document out of its previous container. Omitted or null values do not move it.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "parentOrganizationId",
+            "description": "UUID of the acting user's workspace. Moves the document and its sub-documents to the workspace level, outside any team or project.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -122813,6 +124013,16 @@
               "ofType": null
             },
             "defaultValue": "web"
+          },
+          {
+            "name": "encryptionKey",
+            "description": "Optional base64url-encoded 256-bit AES-GCM key for encrypting web push notification payloads before RFC 8291 transport.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
           }
         ],
         "interfaces": null,
@@ -125996,6 +127206,352 @@
           {
             "name": "sortOrder",
             "description": "The team’s position in this user’s team list. Lower values appear first.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "TeamResourceSectionPayload",
+        "description": "The result of a team resource section mutation.",
+        "fields": [
+          {
+            "name": "lastSyncId",
+            "description": "Synchronization cursor used by Linear clients. External integrations can ignore this field.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamResourceSection",
+            "description": "The section that was created or updated.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "TeamResourceSection",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "success",
+            "description": "Whether the operation succeeded.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "TeamResourceSectionCreateInput",
+        "description": "Input for creating a team resource section on a team home.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Optional id in UUID v4 format; generated if omitted.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "teamId",
+            "description": "The team whose home page will show this section.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "title",
+            "description": "The section title.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order among sections on the team home.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "TeamResourceSectionUpdateInput",
+        "description": "Input for updating a team resource section.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "title",
+            "description": "The section title.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order among sections on the team home.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "TeamPinnedResourcePayload",
+        "description": "The result of a team pinned resource mutation.",
+        "fields": [
+          {
+            "name": "lastSyncId",
+            "description": "Synchronization cursor used by Linear clients. External integrations can ignore this field.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamPinnedResource",
+            "description": "The pin that was created or updated.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "TeamPinnedResource",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "success",
+            "description": "Whether the operation succeeded.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "TeamPinnedResourceCreateInput",
+        "description": "Input for creating a team pinned resource.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Optional id in UUID v4 format; generated if omitted.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "teamId",
+            "description": "The team home to pin on.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "documentId",
+            "description": "Pin this document. Exactly one of documentId or entityExternalLinkId must be set.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "entityExternalLinkId",
+            "description": "Pin this external link. Exactly one of documentId or entityExternalLinkId must be set.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sectionId",
+            "description": "Optional section on that team home to place the pin under. Without one, a pin that is not a card goes in the team home's top section when the workspace uses the redesigned home page.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Explicit sort order within the team/section scope.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "showAsCard",
+            "description": "Whether to show the pin as a card under the home's key documents instead of a row. Only document pins can be cards.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "cardSortOrder",
+            "description": "Sort order among the key documents of the home.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "TeamPinnedResourceUpdateInput",
+        "description": "Input for updating a pinned resource row.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "sectionId",
+            "description": "Move the pin to this section, or null to leave the pin without a section. With the redesigned home page, a pin that is not a card and has no section goes in the team home's top section.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order among pins with the same team and section.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "showAsCard",
+            "description": "Show the pin as a card under the home's key documents (true) or as a row (false). Only document pins can be cards.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "cardSortOrder",
+            "description": "Sort order among the key documents of the home, or null to order the card by its sort order.",
             "type": {
               "kind": "SCALAR",
               "name": "Float",
@@ -130093,6 +131649,324 @@
             "ofType": null
           }
         ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "WorkspaceResourceSectionPayload",
+        "description": "The result of a workspace resource section mutation.",
+        "fields": [
+          {
+            "name": "lastSyncId",
+            "description": "Synchronization cursor used by Linear clients. External integrations can ignore this field.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspaceResourceSection",
+            "description": "The section that was created or updated.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "WorkspaceResourceSection",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "success",
+            "description": "Whether the operation succeeded.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "WorkspaceResourceSectionCreateInput",
+        "description": "Input for creating a section on the workspace home.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Optional id in UUID v4 format; generated if omitted.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "title",
+            "description": "The section title.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order among sections on the workspace home.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "WorkspaceResourceSectionUpdateInput",
+        "description": "Input for updating a section on the workspace home.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "title",
+            "description": "The section title.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order among sections on the workspace home.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "WorkspacePinnedResourcePayload",
+        "description": "The result of a workspace pinned resource mutation.",
+        "fields": [
+          {
+            "name": "lastSyncId",
+            "description": "Synchronization cursor used by Linear clients. External integrations can ignore this field.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "workspacePinnedResource",
+            "description": "The pin that was created or updated.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "WorkspacePinnedResource",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "success",
+            "description": "Whether the operation succeeded.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "WorkspacePinnedResourceCreateInput",
+        "description": "Input for pinning a workspace document or link to the workspace home.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Optional id in UUID v4 format; generated if omitted.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "documentId",
+            "description": "Pin this workspace document. Exactly one of documentId or entityExternalLinkId must be set.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "entityExternalLinkId",
+            "description": "Pin this workspace link. Exactly one of documentId or entityExternalLinkId must be set.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sectionId",
+            "description": "Optional section on the workspace home to place the pin under. Without one, a pin that is not a card goes in the top section when the workspace uses the redesigned home page.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Explicit sort order within the section.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "showAsCard",
+            "description": "Whether to show the pin as a card under the home's key documents instead of a row. Only document pins can be cards.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "cardSortOrder",
+            "description": "Sort order among the key documents of the home.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "WorkspacePinnedResourceUpdateInput",
+        "description": "Input for updating a workspace home pin.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "sectionId",
+            "description": "Move the pin to this section, or null to leave it without a section. With the redesigned home page, a pin that is not a card and has no section goes in the workspace home's top section.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sortOrder",
+            "description": "Sort order among pins in the same section.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "showAsCard",
+            "description": "Show the pin as a card under the home's key documents (true) or as a row (false). Only document pins can be cards.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "cardSortOrder",
+            "description": "Sort order among the key documents of the home, or null to order the card by its sort order.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
         "enumValues": null,
         "possibleTypes": null
       },
