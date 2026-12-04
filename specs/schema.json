@@ -73067,6 +73067,250 @@
             "deprecationReason": null
           },
           {
+            "name": "usageCreditBalance",
+            "description": "[ALPHA] The workspace's AI credit balance and the credit grants it is made of. Requires the workspace billing permission. API keys and OAuth tokens also need the `admin` scope.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageCreditBalance",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "usageSessions",
+            "description": "[ALPHA] Usage sessions with billed AI spend in a period, ordered by start time ascending, then ID ascending. Includes spend regardless of whether it is covered by credit. Pending charges and spend without a session are excluded. Spend is included by the start time of its billing bucket; buckets are not split at the requested period boundaries. Requires the workspace billing permission. API keys and OAuth tokens also need the `admin` scope.",
+            "args": [
+              {
+                "name": "first",
+                "description": "Number of results to return after the cursor, or from the start. Between 1 and 250. Defaults to 50 when neither first nor last is supplied. Cannot be combined with last or before.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "after",
+                "description": "Cursor to continue after. Use the previous page's endCursor and keep the report options unchanged. Cannot be combined with last or before.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "last",
+                "description": "Number of results to return before the cursor, or from the end. Between 1 and 250. Results keep the same order as forward pages. Cannot be combined with first or after.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "before",
+                "description": "Cursor to continue before. Pair with last and the previous page's startCursor, keeping the report options unchanged. Cannot be combined with first or after.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "startsAt",
+                "description": "Start of the period, inclusive.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "DateTime",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "endsAt",
+                "description": "End of the period, exclusive. At most 100 days after startsAt.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "DateTime",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "filter",
+                "description": "Filter returned usage sessions.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "UsageSpendFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageSessionSpendConnection",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "usageSpend",
+            "description": "[ALPHA] Billed AI spend in a period, with one row for each time bucket and group that has spend. Includes spend regardless of whether it is covered by credit. Pending charges are excluded. Spend is included by the start time of its billing bucket; buckets are not split at the requested period boundaries. Rows are ordered by bucket start ascending, then group identity ascending. Requires the workspace billing permission. API keys and OAuth tokens also need the `admin` scope.",
+            "args": [
+              {
+                "name": "first",
+                "description": "Number of results to return after the cursor, or from the start. Between 1 and 250. Defaults to 50 when neither first nor last is supplied. Cannot be combined with last or before.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "after",
+                "description": "Cursor to continue after. Use the previous page's endCursor and keep the report options unchanged. Cannot be combined with last or before.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "last",
+                "description": "Number of results to return before the cursor, or from the end. Between 1 and 250. Results keep the same order as forward pages. Cannot be combined with first or after.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "before",
+                "description": "Cursor to continue before. Pair with last and the previous page's startCursor, keeping the report options unchanged. Cannot be combined with first or after.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "startsAt",
+                "description": "Start of the period, inclusive.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "DateTime",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "endsAt",
+                "description": "End of the period, exclusive. At most 100 days after startsAt.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "DateTime",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "groupBy",
+                "description": "Dimension to split spend by. At most one value. When omitted or empty, returns one row for each time bucket that has spend.",
+                "type": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "name": null,
+                    "kind": "NON_NULL",
+                    "ofType": {
+                      "name": "UsageSpendDimension",
+                      "kind": "ENUM",
+                      "ofType": null
+                    }
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "interval",
+                "description": "Size of each time bucket. Defaults to none, which returns one bucket for the whole period.",
+                "type": {
+                  "kind": "ENUM",
+                  "name": "UsageSpendInterval",
+                  "ofType": null
+                },
+                "defaultValue": "none"
+              },
+              {
+                "name": "timeZone",
+                "description": "IANA time zone for day, week and month boundaries. Defaults to UTC.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": "\"UTC\""
+              },
+              {
+                "name": "filter",
+                "description": "Limits the spend that is counted.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "UsageSpendFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageSpendConnection",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "users",
             "description": "Users in the workspace, with filtering and pagination. Disabled accounts are excluded unless includeDisabled is true.",
             "args": [
@@ -91052,6 +91296,1307 @@
       },
       {
         "kind": "OBJECT",
+        "name": "UsageCreditBalance",
+        "description": "The workspace's AI credit balance.",
+        "fields": [
+          {
+            "name": "balanceUsd",
+            "description": "Credit that any AI feature can use, minus usage billed when no credit was left, in USD. Negative when the workspace owes more than it has. Does not include credit limited to specific features; those grants appear in grants with a non-empty features list. Usage from the last minute or two may not be included yet.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "grants",
+            "description": "Credit grants that can be spent now, in the order they are spent. balanceUsd is the remaining amount of the grants with an empty features list, minus usage billed when no credit was left. The other grants can only pay for the listed features.",
+            "args": [
+              {
+                "name": "before",
+                "description": "Returns results before this cursor. Pair with `last` to paginate backward, using a cursor returned by the same connection. Keep the filters and ordering unchanged between pages. Cannot be combined with `first` or `after`.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "after",
+                "description": "Returns results after this cursor. Pair with `first` and the previous page's `endCursor` to fetch the next page. Keep the filters and ordering unchanged between pages. Cannot be combined with `last` or `before`.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "first",
+                "description": "The maximum number of results to return, starting after `after` if supplied. Between 1 and 250. Defaults to 50 when neither `first` nor `last` is supplied. Cannot be combined with `last` or `before`.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "last",
+                "description": "The maximum number of results to return, ending before `before` if supplied. Between 1 and 250. Cannot be combined with `first` or `after`.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageCreditGrantConnection",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageCreditGrantConnection",
+        "description": "A page of results. Read `nodes` for the resources, or `edges` if you also need a cursor for each result. Use `pageInfo` to fetch further pages; a connection may contain fewer results than the requested page size.",
+        "fields": [
+          {
+            "name": "edges",
+            "description": "The page's results paired with their cursors.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "UsageCreditGrantEdge",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "nodes",
+            "description": "The resources on this page, in the same order as `edges`. Empty when no results match or no more results remain in the requested direction.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "UsageCreditGrant",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pageInfo",
+            "description": "Cursors and availability of pages before and after this one.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "PageInfo",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageCreditGrantEdge",
+        "description": "A result and its pagination cursor.",
+        "fields": [
+          {
+            "name": "node",
+            "description": "The resource at this position in the result list.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageCreditGrant",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cursor",
+            "description": "An opaque cursor for this result. Pass it unchanged to `before` or `after`.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageCreditGrant",
+        "description": "An amount of AI credit added to the workspace.",
+        "fields": [
+          {
+            "name": "id",
+            "description": "The unique identifier of the grant.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "ID",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "features",
+            "description": "Features this grant can pay for. Empty means any AI feature.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "UsageFeature",
+                    "kind": "ENUM",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "initialAmountUsd",
+            "description": "The amount the grant started with, in USD.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "remainingAmountUsd",
+            "description": "The amount of the grant not yet spent, in USD.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "startsAt",
+            "description": "When the grant became available.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "expiresAt",
+            "description": "When the grant expires. Any amount still remaining is lost.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "UsageFeature",
+        "description": "An AI feature whose usage is billed against credits.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "codingAgent",
+            "description": "Linear Code coding sessions.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "agentAutomation",
+            "description": "Loop runs, including coding sessions a Loop starts.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "triageAutopilot",
+            "description": "Triage autopilot work on issues that enter triage.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "linearReview",
+            "description": "Linear Review pull request reviews.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageSessionSpendConnection",
+        "description": "A page of results. Read `nodes` for the resources, or `edges` if you also need a cursor for each result. Use `pageInfo` to fetch further pages; a connection may contain fewer results than the requested page size.",
+        "fields": [
+          {
+            "name": "edges",
+            "description": "The page's results paired with their cursors.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "UsageSessionSpendEdge",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "nodes",
+            "description": "The resources on this page, in the same order as `edges`. Empty when no results match or no more results remain in the requested direction.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "UsageSessionSpend",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pageInfo",
+            "description": "Cursors and availability of pages before and after this one.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "PageInfo",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageSessionSpendEdge",
+        "description": "A result and its pagination cursor.",
+        "fields": [
+          {
+            "name": "node",
+            "description": "The resource at this position in the result list.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageSessionSpend",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cursor",
+            "description": "An opaque cursor for this result. Pass it unchanged to `before` or `after`.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageSessionSpend",
+        "description": "A usage session and its billed spend in the requested period. Multiple usage sessions can refer to the same coding session.",
+        "fields": [
+          {
+            "name": "id",
+            "description": "The usage session ID.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "ID",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "startedAt",
+            "description": "When the session started. Can be before the period start.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "lastActivityAt",
+            "description": "When the session last had billed activity. Can be after the period end.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "feature",
+            "description": "The feature the session's spend was billed to.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageFeature",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamId",
+            "description": "The team the session's spend is attributed to. Null for spend with no team.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "team",
+            "description": "The team. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Team",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "userId",
+            "description": "The user who started the session. Null for Loop runs and workspace spend, such as triage autopilot.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "user",
+            "description": "The user. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "loopId",
+            "description": "The Loop ID, for Loop runs.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "loop",
+            "description": "The Loop. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "WorkflowDefinition",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "issueId",
+            "description": "The issue a coding session worked on.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "issue",
+            "description": "The issue. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Issue",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "agentSessionId",
+            "description": "The coding session ID, for Linear Code sessions.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "agentSession",
+            "description": "The coding session. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "AgentSession",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "amountUsd",
+            "description": "Billed spend for this usage session in the requested period, in USD, regardless of whether it is covered by credit.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "totalAmountUsd",
+            "description": "Total billed spend for this usage session, including outside the requested period, in USD.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "UsageSpendFilter",
+        "description": "Limits AI spend by stored attribution. All supplied conditions must match. Deleted or inaccessible entities retain their attribution IDs. Loop spend has no attributed user. To match workspace spend only, set both user: { null: true } and loop: { null: true }.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "feature",
+            "description": "Features to include. Coding sessions a Loop starts are billed to agentAutomation.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UsageFeatureComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "team",
+            "description": "The team the spend is attributed to.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UsageTeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "user",
+            "description": "Spend by the user, excluding Loops they created.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UsageUserFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "loop",
+            "description": "The Loop whose run the spend came from.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UsageLoopFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "UsageFeatureComparator",
+        "description": "Compares the billed AI feature. All supplied conditions must match.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "eq",
+            "description": "Matches the given value.",
+            "type": {
+              "kind": "ENUM",
+              "name": "UsageFeature",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "neq",
+            "description": "Excludes the given value.",
+            "type": {
+              "kind": "ENUM",
+              "name": "UsageFeature",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "in",
+            "description": "Values to include in the match. For scalar comparisons, matches any listed value. An empty list matches nothing.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "UsageFeature",
+                  "kind": "ENUM",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "nin",
+            "description": "Values to exclude from the match. For scalar comparisons, an empty list adds no restriction.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "UsageFeature",
+                  "kind": "ENUM",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "UsageTeamFilter",
+        "description": "Filters the stored team attribution of AI spend. All supplied conditions must match.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Compares the stored team ID.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "True matches spend with no team; false requires a team.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "includeSubTeams",
+            "description": "Whether each ID condition also includes the teams' descendants. Applies to both included and excluded IDs. Defaults to false.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "UsageUserFilter",
+        "description": "Filters stored user attribution. All supplied conditions must match. Loops have no user.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Compares the stored attributed user ID.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "True matches spend with no attributed user; false requires an attributed user.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isMe",
+            "description": "Use { eq: true } for spend attributed to the authenticated user or { eq: false } for spend attributed to other users. Spend with no attributed user never matches.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "UsageLoopFilter",
+        "description": "Filters stored Loop attribution. All supplied conditions must match.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Compares the stored attributed Loop ID.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "True matches spend with no attributed Loop; false requires an attributed Loop.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageSpendConnection",
+        "description": "A page of AI spend rows and totals for the filtered period.",
+        "fields": [
+          {
+            "name": "edges",
+            "description": "The page's results paired with their cursors.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "UsageSpendRowEdge",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "nodes",
+            "description": "The resources on this page, in the same order as `edges`. Empty when no results match or no more results remain in the requested direction.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "UsageSpendRow",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pageInfo",
+            "description": "Cursors and availability of pages before and after this one.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "PageInfo",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "totalAmountUsd",
+            "description": "Total billed spend in the requested period after filters are applied, in USD, before pagination.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "totalSessionCount",
+            "description": "Distinct usage sessions with spend in the filtered period before pagination. Not the sum of row counts, because a session can appear in several rows.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Int",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageSpendRowEdge",
+        "description": "A result and its pagination cursor.",
+        "fields": [
+          {
+            "name": "node",
+            "description": "The resource at this position in the result list.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "UsageSpendRow",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cursor",
+            "description": "An opaque cursor for this result. Pass it unchanged to `before` or `after`.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "UsageSpendRow",
+        "description": "Billed AI spend in one time bucket and attribution group.",
+        "fields": [
+          {
+            "name": "startsAt",
+            "description": "Start of the time bucket, clipped to the requested period start.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "endsAt",
+            "description": "End of the time bucket, exclusive, clipped to the requested period end.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "feature",
+            "description": "The feature, when grouped by feature.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "UsageFeature",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "teamId",
+            "description": "The team ID, when grouped by team. Null for spend with no team.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "team",
+            "description": "The team. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Team",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "userId",
+            "description": "The user ID, when grouped by source and a user started the spend.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "user",
+            "description": "The user. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "loopId",
+            "description": "The Loop ID, when grouped by source and spend came from a Loop run.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "loop",
+            "description": "The Loop. Null when absent, deleted or inaccessible to the caller.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "WorkflowDefinition",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "amountUsd",
+            "description": "Billed spend in this bucket and group, in USD, regardless of whether it is covered by credit.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Float",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "sessionCount",
+            "description": "Distinct usage sessions with spend in this bucket and group.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Int",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "UsageSpendDimension",
+        "description": "Dimension used to group AI spend.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "feature",
+            "description": "The AI feature the spend was billed to.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "team",
+            "description": "The team the spend is attributed to.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "source",
+            "description": "The Loop for Loop runs, the user for other user spend, or neither for workspace spend.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "UsageSpendInterval",
+        "description": "Time bucket size for AI spend.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "none",
+            "description": "One bucket for the whole period.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "day",
+            "description": "Calendar days in the requested time zone.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "week",
+            "description": "Calendar weeks starting on Monday in the requested time zone.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "month",
+            "description": "Calendar months in the requested time zone.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "UserSettings",
         "description": "A user’s preferences for notifications and the Linear app within a workspace. Channel preferences enable delivery methods, category preferences choose which events use them, and delivery preferences control scheduling. These are separate from billing subscriptions.",
         "fields": [
@@ -105578,7 +107123,7 @@
           },
           {
             "name": "teamResourceSectionDelete",
-            "description": "Deletes a team resource section. Pins in the section become floating (section cleared). When the workspace uses the redesigned home page, its pins that are not cards are removed instead.",
+            "description": "Deletes a team resource section. Its pins that are not cards are removed from the team home, and its cards stay.",
             "args": [
               {
                 "name": "id",
@@ -107279,7 +108824,7 @@
           },
           {
             "name": "workspaceResourceSectionDelete",
-            "description": "Deletes a workspace home section. Pins in the section become ungrouped. When the workspace uses the redesigned home page, its pins that are not cards are removed instead.",
+            "description": "Deletes a workspace home section. Its pins that are not cards are removed from the workspace home, and its cards stay.",
             "args": [
               {
                 "name": "id",
@@ -127470,7 +129015,7 @@
           },
           {
             "name": "sectionId",
-            "description": "Optional section on that team home to place the pin under. Without one, a pin that is not a card goes in the team home's top section when the workspace uses the redesigned home page.",
+            "description": "Optional section on that team home to place the pin under. Without one, a pin that is not a card goes in the team home's top section.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -127521,7 +129066,7 @@
         "inputFields": [
           {
             "name": "sectionId",
-            "description": "Move the pin to this section, or null to leave the pin without a section. With the redesigned home page, a pin that is not a card and has no section goes in the team home's top section.",
+            "description": "Move the pin to this section, or null to leave the pin without a section. A pin that is not a card and has no section goes in the team home's top section.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -131876,7 +133421,7 @@
           },
           {
             "name": "sectionId",
-            "description": "Optional section on the workspace home to place the pin under. Without one, a pin that is not a card goes in the top section when the workspace uses the redesigned home page.",
+            "description": "Optional section on the workspace home to place the pin under. Without one, a pin that is not a card goes in the top section.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -131927,7 +133472,7 @@
         "inputFields": [
           {
             "name": "sectionId",
-            "description": "Move the pin to this section, or null to leave it without a section. With the redesigned home page, a pin that is not a card and has no section goes in the workspace home's top section.",
+            "description": "Move the pin to this section, or null to leave it without a section. A pin that is not a card and has no section goes in the workspace home's top section.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -132552,14 +134097,14 @@
             "deprecationReason": null
           },
           {
-            "name": "teamCreated",
-            "description": "Triggered when a team is created",
+            "name": "roadmapCreated",
+            "description": "Triggered when a roadmap is created",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Team",
+                "name": "Roadmap",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132568,14 +134113,14 @@
             "deprecationReason": null
           },
           {
-            "name": "teamUpdated",
-            "description": "Triggered when a team is updated",
+            "name": "roadmapUpdated",
+            "description": "Triggered when a roadmap is updated",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Team",
+                "name": "Roadmap",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132584,14 +134129,14 @@
             "deprecationReason": null
           },
           {
-            "name": "teamDeleted",
-            "description": "Triggered when a team is deleted",
+            "name": "roadmapDeleted",
+            "description": "Triggered when a roadmap is deleted",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Team",
+                "name": "Roadmap",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132600,14 +134145,14 @@
             "deprecationReason": null
           },
           {
-            "name": "documentContentCreated",
-            "description": "Triggered when a document content is created",
+            "name": "initiativeCreated",
+            "description": "Triggered when an initiative is created",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "DocumentContent",
+                "name": "Initiative",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132616,14 +134161,30 @@
             "deprecationReason": null
           },
           {
-            "name": "documentContentUpdated",
-            "description": "Triggered when a document content is updated",
+            "name": "initiativeUpdated",
+            "description": "Triggered when an initiative is updated",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "DocumentContent",
+                "name": "Initiative",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "initiativeDeleted",
+            "description": "Triggered when an initiative is deleted",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Initiative",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132744,14 +134305,14 @@
             "deprecationReason": null
           },
           {
-            "name": "roadmapCreated",
-            "description": "Triggered when a roadmap is created",
+            "name": "documentContentCreated",
+            "description": "Triggered when a document content is created",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Roadmap",
+                "name": "DocumentContent",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132760,14 +134321,14 @@
             "deprecationReason": null
           },
           {
-            "name": "roadmapUpdated",
-            "description": "Triggered when a roadmap is updated",
+            "name": "documentContentUpdated",
+            "description": "Triggered when a document content is updated",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Roadmap",
+                "name": "DocumentContent",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132776,14 +134337,14 @@
             "deprecationReason": null
           },
           {
-            "name": "roadmapDeleted",
-            "description": "Triggered when a roadmap is deleted",
+            "name": "teamCreated",
+            "description": "Triggered when a team is created",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Roadmap",
+                "name": "Team",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132792,14 +134353,14 @@
             "deprecationReason": null
           },
           {
-            "name": "initiativeCreated",
-            "description": "Triggered when an initiative is created",
+            "name": "teamUpdated",
+            "description": "Triggered when a team is updated",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Initiative",
+                "name": "Team",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -132808,30 +134369,14 @@
             "deprecationReason": null
           },
           {
-            "name": "initiativeUpdated",
-            "description": "Triggered when an initiative is updated",
+            "name": "teamDeleted",
+            "description": "Triggered when a team is deleted",
             "args": [],
             "type": {
               "kind": "NON_NULL",
               "name": null,
               "ofType": {
-                "name": "Initiative",
-                "kind": "OBJECT",
-                "ofType": null
-              }
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "initiativeDeleted",
-            "description": "Triggered when an initiative is deleted",
-            "args": [],
-            "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "name": "Initiative",
+                "name": "Team",
                 "kind": "OBJECT",
                 "ofType": null
               }
